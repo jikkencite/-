@@ -1,0 +1,176 @@
+/* styles.css
+   実験参加者募集サイト向けの落ち着いた配色・レスポンシブCSS
+   - 保存場所: リポジトリのルート（index.html と同じ階層）に置くのが簡単
+*/
+
+:root{
+  --bg-start: #f1f5f9;   /* slate-100 */
+  --bg-mid:   #eef6ff;   /* blue-50 (very light) */
+  --bg-end:   #e2e8f0;   /* slate-200 */
+  --card-bg:  #ffffff;
+  --text:     #1f2937;   /* gray-800 */
+  --muted:    #4b5563;   /* gray-600 */
+  --accent:   #2563eb;   /* blue-600 */
+  --accent-hover: #1e40af;/* blue-800 */
+  --success:  #16a34a;   /* green-600 */
+  --shadow:   0 6px 18px rgba(15, 23, 42, 0.06);
+  --radius:   12px;
+  --max-width: 900px;
+}
+
+/* Page background & base layout */
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Center container */
+.container {
+  max-width: var(--max-width);
+  margin: 2.2rem auto;
+  padding: 1.25rem;
+}
+
+/* Header */
+.site-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.site-title h1 {
+  font-size: 1.9rem;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 640px) {
+  .site-title h1 { font-size: 2.4rem; }
+}
+
+/* Form card */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.03);
+}
+.card-title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.125rem;
+  color: var(--text);
+}
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+label { font-size: 0.95rem; color: var(--muted); }
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #d1d5db; /* gray-300 */
+  background: #fff;
+  font-size: 0.95rem;
+  color: var(--text);
+  outline: none;
+  transition: box-shadow .15s, border-color .15s;
+}
+input[type="text"]:focus,
+textarea:focus {
+  box-shadow: 0 6px 18px rgba(37,99,235,0.08);
+  border-color: var(--accent);
+}
+textarea { resize: vertical; min-height: 100px; }
+
+/* Buttons */
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background .12s, transform .06s;
+}
+.button:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.button.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid #e6edf9;
+  box-shadow: none;
+}
+
+/* Post list / card style */
+.post-list { margin-top: 1rem; display: grid; gap: 0.9rem; }
+.post {
+  padding: 1rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,252,0.95));
+  box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  border: 1px solid rgba(15,23,42,0.03);
+  display: flex;
+  flex-direction: column;
+}
+.post h2 {
+  margin: 0 0 .35rem 0;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.post p { margin: 0; color: var(--muted); font-size: .98rem; }
+
+/* action area */
+.post-actions {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.post .button { padding: 0.5rem 0.9rem; font-size: 0.95rem; }
+
+/* small screens */
+@media (max-width: 480px) {
+  .container { padding: 0.75rem; margin: 1rem auto; }
+  .site-title h1 { font-size: 1.4rem; }
+  .post-list { gap: 0.7rem; }
+}
+
+/* subtle footer */
+.footer {
+  margin-top: 1.6rem;
+  text-align: center;
+  color: #6b7280; /* gray-500 */
+  font-size: 0.9rem;
+}
+
+/* utility */
+.hidden { display: none; }
+
+/* iframe (Google Form embedding) */
+.form-embed {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  min-height: 480px;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+}
+
+/* accessibility: focus outlines */
+a:focus, button:focus, input:focus, textarea:focus {
+  outline: 3px solid rgba(37,99,235,0.12);
+  outline-offset: 2px;
+}
